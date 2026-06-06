@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprite Cutter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Sprite Cutter</h1>
+        <p id="fileInfo" class="muted">Upload a PNG sprite sheet. Everything runs locally in your browser.</p>
+      </div>
+      <label id="topUpload" class="upload-button hidden">
+        <input id="fileInput" type="file" accept="image/png,image/webp,image/jpeg" />
+        Upload another sheet
+      </label>
+    </header>
+
+    <section id="emptyState" class="card hero">
+      <div class="app-mark">✂️</div>
+      <h2>Cut sprite sheets into separate PNG frames</h2>
+      <p class="muted">No backend, no uploads to a server. Pick an image and export a ZIP.</p>
+      <label class="upload-button big">
+        <input id="fileInputHero" type="file" accept="image/png,image/webp,image/jpeg" />
+        Choose sprite sheet
+      </label>
+    </section>
+
+    <section id="app" class="workspace hidden">
+      <aside class="card controls">
+        <h2>1. Grid</h2>
+        <p class="muted">Green rectangle = full repeated cell. Click the sheet to set sheet margin X/Y.</p>
+
+        <div class="field-grid two">
+          <label>Cell width<input id="frameWidth" type="number" value="16" min="1" /></label>
+          <label>Cell height<input id="frameHeight" type="number" value="16" min="1" /></label>
+          <label>Sheet margin X<input id="marginX" type="number" value="0" min="0" /></label>
+          <label>Sheet margin Y<input id="marginY" type="number" value="0" min="0" /></label>
+          <label>Spacing X<input id="spacingX" type="number" value="0" min="0" /></label>
+          <label>Spacing Y<input id="spacingY" type="number" value="0" min="0" /></label>
+        </div>
+
+        <h2>2. Crop inside each cell</h2>
+        <p class="muted">Yellow rectangle = exported part. Use this when the sprite has padding inside each cell.</p>
+
+        <div class="field-grid two">
+          <label>Inner left<input id="innerLeft" type="number" value="0" min="0" /></label>
+          <label>Inner right<input id="innerRight" type="number" value="0" min="0" /></label>
+          <label>Inner top<input id="innerTop" type="number" value="0" min="0" /></label>
+          <label>Inner bottom<input id="innerBottom" type="number" value="0" min="0" /></label>
+        </div>
+
+        <h2>3. Export</h2>
+        <div class="field-grid two">
+          <label>File prefix<input id="namingPrefix" type="text" value="frame" /></label>
+          <label>Start index<input id="startIndex" type="number" value="0" min="0" /></label>
+          <label>Max frames<input id="maxFrames" type="number" value="0" min="0" /></label>
+          <label>Alpha threshold<input id="alphaThreshold" type="number" value="1" min="0" max="255" /></label>
+        </div>
+
+        <label class="checkbox-line">
+          <input id="skipEmptyByAlpha" type="checkbox" checked />
+          Skip fully transparent frames
+        </label>
+
+        <div class="button-row">
+          <button id="previewButton" type="button" class="secondary full">Refresh frames</button>
+          <button id="downloadButton" type="button" class="primary full">Download ZIP</button>
+        </div>
+        <p id="status" class="status muted"></p>
+      </aside>
+
+      <section class="card preview">
+        <div class="preview-head">
+          <div>
+            <h2>Sheet preview</h2>
+            <p class="muted">Green = cell boundary. Yellow = exported crop.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="zoomOut" class="secondary small">−</button>
+            <span id="zoomLabel">3×</span>
+            <button type="button" id="zoomIn" class="secondary small">+</button>
+            <button type="button" id="resetMargin" class="secondary small">Reset margin</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <span>Start: <strong id="coordLabel">0, 0</strong></span>
+          <span>Export size: <strong id="cropSizeLabel">16 × 16</strong></span>
+          <span>Cells: <strong id="cellCountLabel">0</strong></span>
+          <span>Frames: <strong id="frameCountLabel">0</strong></span>
+        </div>
+
+        <div class="sheet-scroll">
+          <canvas id="sheetCanvas"></canvas>
+        </div>
+      </section>
+
+      <section class="card result-panel">
+        <div class="preview-head">
+          <div>
+            <h2>Export preview</h2>
+            <p class="muted">These frames will be written into the ZIP.</p>
+          </div>
+        </div>
+        <div id="frames" class="frames"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
